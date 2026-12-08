@@ -1,0 +1,13 @@
+region     = "ap-southeast-1"
+project    = "pii-sharing-demo"
+owner      = "CHAT4P016"
+
+# Lấy bằng: curl -s https://checkip.amazonaws.com
+my_ip_cidr = "1.2.3.4/32"
+
+instance_type  = "t3.xlarge"
+root_volume_gb = 50
+
+# Để trống nếu không muốn tạo budget
+alert_email      = ""
+budget_limit_usd = 30
