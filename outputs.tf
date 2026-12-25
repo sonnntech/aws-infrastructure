@@ -37,8 +37,9 @@ output "huong_dan_tiep_theo" {
   value = <<-EOT
     1. Kết nối:  aws ssm start-session --target ${aws_instance.demo.id} --region ${var.region}
     2. Xem log cài đặt:  sudo tail -f /var/log/demo-bootstrap.log
-    3. Khi log báo xong:  /opt/demo/start-datahub.sh   (mất 5-10 phút)
-    4. Sau đó:  /opt/demo/start-airflow.sh
-    5. Dừng máy khi không dùng:  aws ec2 stop-instances --instance-ids ${aws_instance.demo.id} --region ${var.region}
+    3. Khi log báo xong, chuyển sang ec2-user:  sudo su - ec2-user
+    4. Chạy:  /opt/demo/start-datahub.sh   (mất 5-10 phút)
+    5. Sau đó:  /opt/demo/start-airflow.sh
+    6. Dừng máy khi không dùng:  aws ec2 stop-instances --instance-ids ${aws_instance.demo.id} --region ${var.region}
   EOT
 }

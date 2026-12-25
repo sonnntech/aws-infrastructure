@@ -55,7 +55,7 @@ variable "python_version" {
 }
 
 variable "open_ui_ports" {
-  description = "Mở cổng 9002 (DataHub) và 8080 (Airflow) cho my_ip_cidr. Đặt false nếu chỉ dùng SSM port forwarding"
+  description = "Mở cổng 9002 (DataHub) và 8081 (Airflow) cho my_ip_cidr. Đặt false nếu chỉ dùng SSM port forwarding"
   type        = bool
   default     = true
 }
