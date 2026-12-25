@@ -31,9 +31,9 @@ variable "my_ip_cidr" {
 }
 
 variable "instance_type" {
-  description = "DataHub quickstart cần tối thiểu 2 vCPU và 8GB RAM; cộng Airflow nên dùng t3.xlarge"
+  description = "m7i-flex.large (2 vCPU, 8GB) là cỡ lớn nhất dùng được ở AWS Free plan. Tài khoản Paid plan có thể dùng t3.xlarge (16GB) cho thoải mái"
   type        = string
-  default     = "t3.xlarge"
+  default     = "m7i-flex.large"
 }
 
 variable "root_volume_gb" {

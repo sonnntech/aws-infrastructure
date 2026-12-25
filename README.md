@@ -35,7 +35,7 @@ Terraform dựng một EC2 chạy DataHub và Airflow, một bucket S3 chia theo
 | S3 bucket | Chặn truy cập công khai, bật versioning, mã hóa AES256, chính sách chỉ cho phép TLS |
 | Tiền tố S3 | `raw/` `policy/` `share/` `quarantine/` `logs/` `results/` |
 | Lifecycle | Tự xóa `results/` sau 30 ngày, hủy multipart dở sau 3 ngày |
-| EC2 | Amazon Linux 2023, mặc định `t3.xlarge`, ổ gp3 50GB mã hóa, bắt buộc IMDSv2 |
+| EC2 | Amazon Linux 2023, mặc định `m7i-flex.large` (dùng được với Free plan), swap 4GB, ổ gp3 50GB mã hóa, bắt buộc IMDSv2 |
 | IAM role | Đọc `raw/` và `policy/`, ghi `share/` `quarantine/` `logs/` `results/`, đọc một tham số SSM |
 | SSM Parameter | Khóa HMAC dạng SecureString, sinh tự động |
 | Security group | SSH và UI chỉ mở cho IP của bạn |
@@ -79,7 +79,7 @@ sudo su - ec2-user                             # bắt buộc: ssm-user không c
 
 ## Chi phí
 
-`t3.xlarge` khoảng 0,21 USD mỗi giờ ở `ap-southeast-1`, tức khoảng 5 USD một ngày nếu để chạy liên tục. Ổ EBS 50GB khoảng 5 USD một tháng và **vẫn tính tiền khi máy đã dừng**.
+`m7i-flex.large` khoảng 0,12 USD mỗi giờ ở `ap-southeast-1`, tức khoảng 3 USD một ngày nếu để chạy liên tục. Ở Free plan, tiền này trừ vào credit. Ổ EBS 50GB khoảng 5 USD một tháng và **vẫn tính tiền khi máy đã dừng**.
 
 ```bash
 # Dừng máy khi không dùng, dữ liệu trên ổ vẫn còn

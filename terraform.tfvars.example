@@ -5,7 +5,8 @@ owner      = "CHAT4P016"
 # Lấy bằng: curl -s https://checkip.amazonaws.com
 my_ip_cidr = "1.2.3.4/32"
 
-instance_type  = "t3.xlarge"
+# Dùng được với AWS Free plan. Paid plan có thể đổi sang t3.xlarge (16GB RAM)
+instance_type  = "m7i-flex.large"
 root_volume_gb = 50
 
 # Để trống nếu không muốn tạo budget
