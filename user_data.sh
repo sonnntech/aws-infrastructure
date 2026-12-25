@@ -4,6 +4,15 @@ exec > >(tee -a /var/log/demo-bootstrap.log) 2>&1
 
 echo "=== Bat dau cai dat $(date -Is) ==="
 
+# Swap 4GB: DataHub va Airflow chay chung tren may 8GB RAM
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=4096
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo "/swapfile none swap sw 0 0" >> /etc/fstab
+fi
+
 dnf update -y
 dnf install -y docker git jq gcc \
   python${python_version} python${python_version}-pip python${python_version}-devel
