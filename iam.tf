@@ -9,6 +9,8 @@ data "aws_iam_policy_document" "assume_ec2" {
 }
 
 resource "aws_iam_role" "ec2" {
+  count = local.create_instance ? 1 : 0
+
   name               = "${var.project}-ec2"
   assume_role_policy = data.aws_iam_policy_document.assume_ec2.json
 }
@@ -60,16 +62,20 @@ data "aws_iam_policy_document" "ec2" {
 
 resource "aws_iam_role_policy" "ec2" {
   name   = "${var.project}-ec2-inline"
-  role   = aws_iam_role.ec2.id
+  role   = local.role_name
   policy = data.aws_iam_policy_document.ec2.json
 }
 
 resource "aws_iam_role_policy_attachment" "ssm_core" {
-  role       = aws_iam_role.ec2.name
+  count = local.create_instance ? 1 : 0
+
+  role       = aws_iam_role.ec2[0].name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 resource "aws_iam_instance_profile" "ec2" {
+  count = local.create_instance ? 1 : 0
+
   name = "${var.project}-ec2"
-  role = aws_iam_role.ec2.name
+  role = aws_iam_role.ec2[0].name
 }

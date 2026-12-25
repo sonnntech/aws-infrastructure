@@ -69,6 +69,14 @@ sudo su - ec2-user                             # bắt buộc: ssm-user không c
 /opt/demo/start-airflow.sh
 ```
 
+## Dùng lại EC2 có sẵn
+
+Đặt `existing_instance_id` trong `terraform.tfvars`. Khi đó Terraform chỉ tạo bucket S3, khóa HMAC và gắn thêm một inline policy vào role của máy, không tạo máy mới. Script `user_data.sh` không chạy trên máy có sẵn, nên phải tự cài phần mềm và điền `DEMO_BUCKET`, `DEMO_HMAC_PARAM` vào `/opt/demo/env.sh` theo `terraform output`.
+
+Nếu máy cũ đã dùng cổng 8080, chạy DataHub với `DATAHUB_MAPPED_GMS_PORT=8085` và đặt `DATAHUB_GMS_URL` theo cổng đó. Các cổng của DataHub quickstart lắng nghe trên mọi giao diện mạng và không bật xác thực, nên chỉ truy cập qua SSM port forwarding, không mở chúng trong nhóm bảo mật.
+
+`terraform destroy` khi đó xóa bucket, khóa và policy, còn máy được giữ nguyên.
+
 ## Cổng
 
 | Dịch vụ | Cổng | Ghi chú |
