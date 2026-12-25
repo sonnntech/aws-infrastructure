@@ -15,8 +15,8 @@ resource "aws_iam_role" "ec2" {
 
 data "aws_iam_policy_document" "ec2" {
   statement {
-    sid       = "ReadSourceAndPolicy"
-    actions   = ["s3:GetObject", "s3:GetObjectVersion"]
+    sid     = "ReadSourceAndPolicy"
+    actions = ["s3:GetObject", "s3:GetObjectVersion"]
     resources = [
       "${aws_s3_bucket.data.arn}/raw/*",
       "${aws_s3_bucket.data.arn}/policy/*",
@@ -24,8 +24,8 @@ data "aws_iam_policy_document" "ec2" {
   }
 
   statement {
-    sid       = "WriteOutputs"
-    actions   = ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"]
+    sid     = "WriteOutputs"
+    actions = ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"]
     resources = [
       "${aws_s3_bucket.data.arn}/share/*",
       "${aws_s3_bucket.data.arn}/quarantine/*",

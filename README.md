@@ -63,7 +63,8 @@ Sau khi `apply` xong:
 
 ```bash
 aws ssm start-session --target <instance_id> --region <region>
-sudo tail -f /var/log/demo-bootstrap.log       # chờ tới dòng "Cai dat xong"
+sudo tail -f /var/log/demo-bootstrap.log       # chờ tới dòng "Cai dat xong", rồi Ctrl+C
+sudo su - ec2-user                             # bắt buộc: ssm-user không có quyền docker và /opt/demo
 /opt/demo/start-datahub.sh                     # lần đầu mất 5-10 phút
 /opt/demo/start-airflow.sh
 ```
@@ -78,7 +79,7 @@ sudo tail -f /var/log/demo-bootstrap.log       # chờ tới dòng "Cai dat xong
 
 ## Chi phí
 
-`t3.xlarge` khoảng 0,17 USD mỗi giờ ở `ap-southeast-1`, tức khoảng 4 USD một ngày nếu để chạy liên tục. Ổ EBS 50GB khoảng 4 USD một tháng và **vẫn tính tiền khi máy đã dừng**.
+`t3.xlarge` khoảng 0,21 USD mỗi giờ ở `ap-southeast-1`, tức khoảng 5 USD một ngày nếu để chạy liên tục. Ổ EBS 50GB khoảng 5 USD một tháng và **vẫn tính tiền khi máy đã dừng**.
 
 ```bash
 # Dừng máy khi không dùng, dữ liệu trên ổ vẫn còn
@@ -101,7 +102,7 @@ terraform destroy
 
 ## Chưa kiểm thử
 
-Mã này **chưa chạy `terraform validate` hay `apply` thực tế**. Hãy chạy `terraform plan` và đọc kỹ trước khi `apply`.
+Mã đã qua `terraform validate`, nhưng **chưa `apply` trên tài khoản AWS thật**. Hãy chạy `terraform plan` và đọc kỹ trước khi `apply`.
 
 Hai phiên bản nên kiểm tra lại trước khi dùng, vì đổi khá nhanh:
 

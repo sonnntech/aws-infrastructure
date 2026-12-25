@@ -77,4 +77,10 @@ resource "aws_instance" "demo" {
   })
 
   tags = { Name = "${var.project}-ec2" }
+
+  # Tham số SSM luôn trỏ tới AMI mới nhất. Không bỏ qua thì một lần apply sau này
+  # (ví dụ chỉ để đổi my_ip_cidr) sẽ xóa và tạo lại máy, mất dữ liệu trên ổ.
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
